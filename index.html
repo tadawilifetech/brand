@@ -3,32 +3,1154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logo</title>
+  <title>Tadawi Life Tech Brand Book</title>
+  <meta
+    name="description"
+    content="Professional brand book for Tadawi Life Tech covering logo system, colors, typography, voice, messaging, and brand applications."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    html,
-    body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
+    :root {
+      --brand-blue: #4f5fa9;
+      --brand-blue-deep: #3651ab;
+      --brand-red: #e53935;
+      --brand-red-logo: #f3411f;
+      --ink: #172033;
+      --ink-soft: #6e6e6e;
+      --line: rgba(79, 95, 169, 0.12);
+      --surface: #ffffff;
+      --surface-soft: #f4f6fa;
+      --surface-tint: #eef1ff;
+      --pattern-blue: #d6dbf5;
+      --shadow-sm: 0 2px 8px rgba(23, 32, 51, 0.04);
+      --shadow: 0 8px 32px rgba(23, 32, 51, 0.06);
+      --shadow-lg: 0 16px 48px rgba(23, 32, 51, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max-width: 960px;
+      --font-display: "Inter", -apple-system, "Segoe UI", sans-serif;
+      --font-body: "Open Sans", -apple-system, "Segoe UI", sans-serif;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
     body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: #f7f8fc;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; margin: 0; }
+
+    /* ── Shell ── */
+    .page-shell {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) 64px;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      margin: 0 calc(-1 * var(--space-md));
+      background: rgba(247, 248, 252, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-chip { display: flex; align-items: center; }
+    .brand-chip img { width: 120px; height: auto; }
+
+    .nav-toggle {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #fff;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      transition: background 0.2s;
+    }
+    .nav-toggle:hover { background: var(--surface-soft); }
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(23, 32, 51, 0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .nav-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(320px, 85vw);
+      height: 100%;
+      background: var(--surface);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      box-shadow: -8px 0 32px rgba(23, 32, 51, 0.1);
+      animation: slideIn 0.25s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .nav-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-lg);
+    }
+    .nav-panel-header h3 { font-size: 1rem; color: var(--ink-soft); }
+    .nav-close {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: background 0.2s;
+    }
+    .nav-close:hover { background: var(--line); }
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--surface-tint);
+      color: var(--brand-blue-deep);
+    }
+    .nav-links .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      flex-shrink: 0;
     }
 
-    img {
-      max-width: 90vw;
-      max-height: 90vh;
-      width: auto;
-      height: auto;
+    /* ── Desktop nav ── */
+    .desktop-nav {
+      display: none;
+      gap: 4px;
+      font-size: 0.88rem;
+    }
+    .desktop-nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .desktop-nav a:hover {
+      background: rgba(79, 95, 169, 0.08);
+      color: var(--brand-blue-deep);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-md);
+      background: linear-gradient(135deg, #3a52a0 0%, #4f5fa9 50%, #5b6db8 100%);
+      border-radius: var(--radius-xl);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -80px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      left: -60px;
+      bottom: -60px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: var(--space-md);
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .hero > p {
+      margin-top: var(--space-sm);
+      color: rgba(255,255,255,0.82);
+      font-size: 0.95rem;
+      max-width: 50ch;
+      line-height: 1.6;
+    }
+
+    .hero-cards {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .note-card {
+      padding: var(--space-md);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+    }
+    .note-label {
       display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 4px;
+    }
+    .note-value {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    /* ── Content ── */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--brand-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .card p { color: var(--ink-soft); font-size: 0.94rem; }
+
+    /* ── Grid Layouts ── */
+    .grid-1, .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+    .mini-card {
+      padding: var(--space-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+    .mini-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .mini-card p, .mini-card li { color: var(--ink-soft); font-size: 0.9rem; }
+
+    .list, .rule-list { margin: 0; padding-left: 18px; }
+    .list li + li, .rule-list li + li { margin-top: 6px; }
+    .list li, .rule-list li { color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* ── Logo ── */
+    .logo-showcase {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .logo-panel {
+      padding: var(--space-lg);
+      background: linear-gradient(135deg, rgba(214,219,245,0.3), rgba(255,255,255,0.9));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-panel img { width: min(100%, 400px); }
+
+    .rule-panel {
+      padding: var(--space-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .metric:last-child { border-bottom: 0; padding-bottom: 0; }
+    .metric-label { color: var(--ink-soft); }
+    .metric strong { font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; }
+
+    /* ── Swatches ── */
+    .swatch {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .swatch-color {
+      min-height: 100px;
+      padding: var(--space-md);
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: -0.01em;
+    }
+    .swatch-meta {
+      padding: var(--space-sm) var(--space-md);
+    }
+    .swatch-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+    .swatch-meta span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    /* ── Type ── */
+    .type-specimen {
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+    .type-sample {
+      margin: 8px 0 10px;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .display-sample {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 700;
+    }
+    .body-sample { font-family: var(--font-body); font-size: 0.9rem; }
+
+    /* ── Table ── */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .table th, .table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .table th {
+      background: var(--surface-tint);
+      color: var(--brand-blue-deep);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .table tr:last-child td { border-bottom: 0; }
+
+    /* ── Quote ── */
+    .quote {
+      padding: var(--space-md);
+      border-left: 3px solid var(--brand-red);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: rgba(229, 57, 53, 0.04);
+      font-size: 0.9rem;
+    }
+    .quote strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+      color: var(--brand-red);
+      font-size: 0.82rem;
+    }
+
+    /* ── Pills ── */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--brand-blue-deep);
+      border: 1px solid rgba(79, 95, 169, 0.12);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ── Value Cards ── */
+    .value-card {
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .value-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--brand-blue-deep);
+    }
+
+    /* ── Footer Note ── */
+    .footer-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(54, 81, 171, 0.05), rgba(229, 57, 53, 0.03));
+      border: 1px solid rgba(79, 95, 169, 0.1);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .footer-note strong {
+      color: var(--brand-blue-deep);
+      font-family: var(--font-display);
+    }
+    .footer-note--standalone { margin-top: 0; }
+
+    /* ── Spacer ── */
+    .mt-sm { margin-top: var(--space-sm); }
+    .mt-md { margin-top: var(--space-md); }
+
+    /* ───────────────────────────────────────────
+       Tablet (≥ 640px)
+    ─────────────────────────────────────────── */
+    @media (min-width: 640px) {
+      .page-shell { padding: var(--space-lg) var(--space-lg) 80px; }
+      .topbar { margin: 0 calc(-1 * var(--space-lg)); padding: var(--space-sm) var(--space-lg); }
+
+      .hero { padding: var(--space-2xl) var(--space-xl); margin-top: var(--space-lg); }
+      .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+      .hero-cards { grid-template-columns: repeat(2, 1fr); }
+
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+      .logo-showcase { grid-template-columns: 1.3fr 0.7fr; }
+
+      .card { padding: var(--space-xl); }
+      .content { gap: var(--space-lg); }
+      .swatch-color { min-height: 120px; }
+    }
+
+    /* ───────────────────────────────────────────
+       Desktop (≥ 1024px)
+    ─────────────────────────────────────────── */
+    @media (min-width: 1024px) {
+      .nav-toggle { display: none; }
+      .desktop-nav { display: flex; }
+
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+      .hero-cards { grid-template-columns: repeat(2, 1fr); }
+
+      .content { gap: var(--space-xl); }
+      .card { padding: var(--space-xl) var(--space-2xl); }
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; }
+      .page-shell { max-width: none; padding: 0; }
+      .topbar, .nav-drawer { display: none; }
+      .hero, .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <img src="logo-tadawi.svg" alt="Logo" />
+  <div class="page-shell">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-chip">
+        <img src="logo-tadawi.svg" alt="Tadawi Life Tech logo" />
+      </div>
+      <nav class="desktop-nav" aria-label="Brand book sections">
+        <a href="#overview">About</a>
+        <a href="#services">Services</a>
+        <a href="#logo">Logo</a>
+        <a href="#color">Colors</a>
+        <a href="#voice">Voice</a>
+        <a href="#vision">Vision</a>
+        <a href="#applications">Applications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('navDrawer').classList.add('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-backdrop" onclick="document.getElementById('navDrawer').classList.remove('open')"></div>
+      <div class="nav-panel">
+        <div class="nav-panel-header">
+          <h3>Contents</h3>
+          <button class="nav-close" aria-label="Close menu" onclick="document.getElementById('navDrawer').classList.remove('open')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="nav-links">
+          <a href="#overview" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">01</span> About Us</a>
+          <a href="#services" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">02</span> Products & Services</a>
+          <a href="#logo" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">03</span> Logo System</a>
+          <a href="#color" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">04</span> Color System</a>
+          <a href="#typography" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">05</span> Typography</a>
+          <a href="#voice" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">06</span> Brand Voice & Tone</a>
+          <a href="#messaging" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">07</span> Messaging Framework</a>
+          <a href="#vision" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">08</span> Vision & Mission</a>
+          <a href="#values" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">09</span> Core Values</a>
+          <a href="#visuals" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">10</span> Visual Elements</a>
+          <a href="#applications" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">11</span> Applications</a>
+          <a href="#consistency" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">12</span> Consistency Guidelines</a>
+          <a href="#contact" onclick="document.getElementById('navDrawer').classList.remove('open')"><span class="nav-num">13</span> Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Brand Book — 2026</span>
+      <h1>Tadawi Life Tech</h1>
+      <p>
+        A medical technology company based in Muscat, Oman, dedicated to improving
+        sleep quality, respiratory health, and overall quality of life.
+      </p>
+      <div class="hero-cards">
+        <div class="note-card">
+          <span class="note-label">Focus</span>
+          <div class="note-value">Sleep health · Respiratory care · Orthopedic support</div>
+        </div>
+        <div class="note-card">
+          <span class="note-label">Slogan</span>
+          <div class="note-value">Your Life… Our Commitment</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- 01 About Us -->
+      <section class="card" id="overview">
+        <div class="card-header">
+          <span class="kicker">01</span>
+          <h2>About Us</h2>
+        </div>
+        <div class="mini-card">
+          <p>
+            Tadawi Life Tech is a medical technology company based in Muscat, Oman,
+            dedicated to improving sleep quality, respiratory health, and overall
+            quality of life. Our focus is on delivering clinically reliable,
+            patient-centered solutions that support the management of sleep-related
+            breathing disorders and respiratory conditions.
+          </p>
+        </div>
+        <div class="grid-2 mt-md">
+          <div class="mini-card">
+            <h3>Our Specialization</h3>
+            <p>
+              With a strong specialization in sleep apnea and sleep-related
+              breathing disorders, Tadawi has positioned itself as a focused
+              provider in this field within the Omani market.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>Beyond Equipment</h3>
+            <p>
+              Tadawi provides services alongside the care pathway — including
+              product consultation, device setup, patient education, and ongoing
+              support — ensuring a reliable and patient-focused experience.
+            </p>
+          </div>
+        </div>
+        <div class="footer-note">
+          <strong>We believe</strong> that quality sleep is the foundation of a
+          healthy life. By combining internationally recognized technologies with
+          a deep understanding of the local healthcare landscape, Tadawi aims to
+          be a trusted partner for healthcare providers and patients across Oman.
+        </div>
+      </section>
+
+      <!-- 02 Products & Services -->
+      <section class="card" id="services">
+        <div class="card-header">
+          <span class="kicker">02</span>
+          <h2>Products & Services</h2>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>Sleep Health</h3>
+            <ul class="list">
+              <li>Sleep study services</li>
+              <li>CPAP & BiPAP therapy devices</li>
+              <li>Sleep apnea & snoring management</li>
+              <li>Related sleep technologies</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Respiratory Care</h3>
+            <ul class="list">
+              <li>Oxygen therapy systems</li>
+              <li>Nebulizers</li>
+              <li>Nasal irrigation devices</li>
+              <li>Management of sinusitis & allergic rhinitis</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Orthopedic Support</h3>
+            <ul class="list">
+              <li>Orthopedic braces & supports</li>
+              <li>Mobility enhancement</li>
+              <li>Recovery support</li>
+              <li>Patient comfort solutions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-note">
+          <strong>Service Model:</strong> Product consultation · Device setup ·
+          Patient education · Ongoing support
+        </div>
+      </section>
+
+      <!-- 03 Logo System -->
+      <section class="card" id="logo">
+        <div class="card-header">
+          <span class="kicker">03</span>
+          <h2>Logo System</h2>
+        </div>
+        <div class="logo-showcase">
+          <div class="logo-panel">
+            <img src="logo-tadawi.svg" alt="Primary Tadawi Life Tech logo" />
+          </div>
+          <div class="rule-panel">
+            <div class="metric">
+              <span class="metric-label">Structure</span>
+              <strong>TADAWI + ECG + LIFE TECH</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Clear space</span>
+              <strong>Height of letter "T"</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Min digital</span>
+              <strong>120px width</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Min print</span>
+              <strong>25mm width</strong>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2 mt-md">
+          <div class="mini-card">
+            <h3>Logo Meaning</h3>
+            <ul class="list">
+              <li><strong>Blue:</strong> trust, stability, and technology.</li>
+              <li><strong>Red ECG line:</strong> life, care, and medical responsiveness.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Logo Variations</h3>
+            <ul class="list">
+              <li>Full-color version for primary brand use.</li>
+              <li>Monochrome black or white for restricted applications.</li>
+              <li>Light-background and dark-background approved versions.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mini-card mt-sm">
+          <h3>Incorrect Usage</h3>
+          <ul class="rule-list">
+            <li>Do not distort the logo proportions.</li>
+            <li>Do not change the approved brand colors.</li>
+            <li>Do not remove or alter the ECG element.</li>
+            <li>Do not add glow, shadows, bevels, or decorative effects.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 04 Color System -->
+      <section class="card" id="color">
+        <div class="card-header">
+          <span class="kicker">04</span>
+          <h2>Color System</h2>
+        </div>
+        <div class="grid-4">
+          <article class="swatch">
+            <div class="swatch-color" style="background:#4f5fa9">Primary Blue</div>
+            <div class="swatch-meta">
+              <strong>#4F5FA9</strong>
+              <span>RGB 79, 95, 169</span>
+              <span>CMYK 53, 44, 0, 34</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#e53935">Medical Red</div>
+            <div class="swatch-meta">
+              <strong>#E53935</strong>
+              <span>RGB 229, 57, 53</span>
+              <span>CMYK 0, 75, 77, 10</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#f2f4f8;color:#172033">Light Gray</div>
+            <div class="swatch-meta">
+              <strong>#F2F4F8</strong>
+              <span>Backgrounds, base layers</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-color" style="background:#d6dbf5;color:#172033">Soft Blue</div>
+            <div class="swatch-meta">
+              <strong>#D6DBF5</strong>
+              <span>Patterns, ambient fills</span>
+            </div>
+          </article>
+        </div>
+        <div class="grid-2 mt-md">
+          <div class="table-wrap">
+            <table class="table" aria-label="Color strategy">
+              <thead><tr><th>Purpose</th><th>Color</th></tr></thead>
+              <tbody>
+                <tr><td>Brand Identity</td><td>Blue</td></tr>
+                <tr><td>Medical Signal</td><td>Red</td></tr>
+                <tr><td>Background</td><td>Light Gray</td></tr>
+                <tr><td>Text</td><td>Dark Gray</td></tr>
+                <tr><td>UI Base</td><td>White + Blue</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mini-card">
+            <h3>Color Strategy</h3>
+            <p>
+              Blue must remain dominant across the identity to reinforce trust,
+              professionalism, and digital reliability. Red is an intentional
+              accent reserved for signal moments and medical emphasis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Typography -->
+      <section class="card" id="typography">
+        <div class="card-header">
+          <span class="kicker">05</span>
+          <h2>Typography</h2>
+        </div>
+        <div class="grid-2">
+          <div class="type-specimen">
+            <span class="kicker">Primary Typeface</span>
+            <div class="type-sample display-sample">Inter / Poppins</div>
+            <p class="body-sample">
+              Recommended for headings, UI elements, buttons, and structured
+              interface moments where clarity and confidence are required.
+            </p>
+          </div>
+          <div class="type-specimen">
+            <span class="kicker">Secondary Typeface</span>
+            <div class="type-sample" style="font-family:var(--font-body);font-size:1.3rem;font-weight:600">Roboto / Open Sans</div>
+            <p class="body-sample">
+              Recommended for body text, descriptions, and longer reading blocks
+              where accessibility and comfort matter most.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap mt-md">
+          <table class="table" aria-label="Font weights">
+            <thead><tr><th>Usage</th><th>Weight</th></tr></thead>
+            <tbody>
+              <tr><td>Headings</td><td>Bold</td></tr>
+              <tr><td>Subheadings</td><td>Medium</td></tr>
+              <tr><td>Body</td><td>Regular</td></tr>
+              <tr><td>Labels</td><td>Medium</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06 Brand Voice -->
+      <section class="card" id="voice">
+        <div class="card-header">
+          <span class="kicker">06</span>
+          <h2>Brand Voice & Tone</h2>
+        </div>
+        <div class="pill-row" style="margin-bottom:var(--space-md)">
+          <span class="pill">Professional</span>
+          <span class="pill">Trustworthy</span>
+          <span class="pill">Calm</span>
+          <span class="pill">Clear</span>
+          <span class="pill">Modern</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Tone of Voice</h3>
+            <ul class="list">
+              <li>Simple and direct.</li>
+              <li>Confident without sounding aggressive.</li>
+              <li>Human-centered, reassuring, and informative.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Do & Don't</h3>
+            <ul class="list">
+              <li>Use clear language and focus on reliability.</li>
+              <li>Speak with confidence grounded in value.</li>
+              <li>Avoid overpromising or cold technical jargon.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-2 mt-sm">
+          <div class="quote">
+            <strong>Good Example</strong>
+            We provide reliable and innovative healthcare solutions.
+          </div>
+          <div class="quote">
+            <strong>Bad Example</strong>
+            We are the best healthcare company in the world.
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Messaging -->
+      <section class="card" id="messaging">
+        <div class="card-header">
+          <span class="kicker">07</span>
+          <h2>Messaging Framework</h2>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>Slogan</h3>
+            <p><strong>Your Life... Our Commitment</strong></p>
+          </div>
+          <div class="mini-card">
+            <h3>Core Message</h3>
+            <p>
+              We deliver technology-driven healthcare solutions designed to
+              improve lives with reliability and care.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>Value Proposition</h3>
+            <p>
+              A seamless combination of healthcare expertise and modern
+              technology that enables accessible, efficient, and trusted services.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 Vision & Mission -->
+      <section class="card" id="vision">
+        <div class="card-header">
+          <span class="kicker">08</span>
+          <h2>Vision & Mission</h2>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Vision</h3>
+            <p>
+              To be recognized as a trusted reference in providing advanced and
+              accessible solutions for sleep apnea treatment and other specialized
+              medical equipment, with the aim of improving the quality of patient
+              care in Oman and the wider region.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>Mission</h3>
+            <p>
+              To improve sleep quality, respiratory health, and patient mobility
+              by delivering specialized, clinically grounded solutions.
+            </p>
+          </div>
+        </div>
+        <div class="mini-card mt-md">
+          <h3>Mission Pillars</h3>
+          <ul class="list">
+            <li>Provide advanced medical solutions based on scientific evidence, clinical validation, and the highest international standards</li>
+            <li>Support patients and healthcare professionals through consultation, training, and continuous support</li>
+            <li>Offer 24/7 support services to ensure proper use of medical equipment and peace of mind for patients</li>
+            <li>Deliver practical, patient-centered solutions tailored to sleep disorders, respiratory conditions, and orthopedic needs</li>
+            <li>Collaborate with healthcare professionals and medical institutions to enhance healthcare quality in Oman</li>
+            <li>Bridge the gap between advanced medical technologies and the real needs of the local healthcare market</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 09 Core Values -->
+      <section class="card" id="values">
+        <div class="card-header">
+          <span class="kicker">09</span>
+          <h2>Core Values</h2>
+        </div>
+        <div class="grid-3">
+          <div class="value-card">
+            <strong>Trust</strong>
+            We build confidence through reliability, transparency, and consistency.
+          </div>
+          <div class="value-card">
+            <strong>Innovation</strong>
+            We embrace technology, progress, and continuous improvement.
+          </div>
+          <div class="value-card">
+            <strong>Care</strong>
+            We place human well-being at the center of every solution.
+          </div>
+          <div class="value-card">
+            <strong>Reliability</strong>
+            We deliver dependable services people can count on every day.
+          </div>
+          <div class="value-card">
+            <strong>Simplicity</strong>
+            We make healthcare easier to understand, access, and use.
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 Visual Elements -->
+      <section class="card" id="visuals">
+        <div class="card-header">
+          <span class="kicker">10</span>
+          <h2>Visual Elements</h2>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Design Style</h3>
+            <ul class="list">
+              <li>Minimal and clean.</li>
+              <li>Structured and highly legible.</li>
+              <li>Modern without visual clutter.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Icons & Patterns</h3>
+            <ul class="list">
+              <li>Medical-inspired symbols such as plus signs and heartbeat lines.</li>
+              <li>Simple line icons with consistent stroke width.</li>
+              <li>Subtle crosses and soft background textures.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mini-card mt-sm">
+          <h3>Photography Style</h3>
+          <ul class="list">
+            <li>Bright, clean, and human-centered.</li>
+            <li>Real healthcare environments with authentic interactions.</li>
+            <li>Positive, reassuring, and trustworthy emotional tone.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11 Applications -->
+      <section class="card" id="applications">
+        <div class="card-header">
+          <span class="kicker">11</span>
+          <h2>Applications</h2>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>Digital</h3>
+            <ul class="list">
+              <li>Website UI</li>
+              <li>Mobile applications</li>
+              <li>Operational dashboards</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Print</h3>
+            <ul class="list">
+              <li>Business cards</li>
+              <li>Brochures</li>
+              <li>Medical reports</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Marketing</h3>
+            <ul class="list">
+              <li>Social media</li>
+              <li>Advertisements</li>
+              <li>Campaign visuals</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 Consistency -->
+      <section class="card" id="consistency">
+        <div class="card-header">
+          <span class="kicker">12</span>
+          <h2>Brand Consistency Guidelines</h2>
+        </div>
+        <ul class="rule-list">
+          <li>Always use approved colors and typography styles.</li>
+          <li>Keep logo placement, spacing, and scale consistent.</li>
+          <li>Maintain visual simplicity and avoid unnecessary clutter.</li>
+          <li>Use a consistent tone of voice across every touchpoint.</li>
+          <li>Do not introduce unapproved styles, effects, or color systems.</li>
+        </ul>
+        <div class="footer-note">
+          <strong>Strategic Note:</strong> Tadawi Life Tech is a fusion of
+          healthcare and technology. Every visual and verbal expression should
+          preserve blue as the dominant trust signal, use red with discipline,
+          and keep the overall experience clean, modern, and reassuring.
+        </div>
+      </section>
+
+      <!-- 13 Contact -->
+      <section class="card" id="contact">
+        <div class="card-header">
+          <span class="kicker">13</span>
+          <h2>Contact</h2>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Office</h3>
+            <ul class="list" style="list-style:none;padding:0">
+              <li style="margin-top:0"><strong>Address:</strong> Al Ghubrah, Muscat, Oman</li>
+              <li><strong>Email:</strong> info@tadawilifetech.com</li>
+              <li><strong>Phone:</strong> +968 91235160</li>
+              <li><strong>Hours:</strong> 9:00–13:00 & 16:00–19:00</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Social Media</h3>
+            <ul class="list" style="list-style:none;padding:0">
+              <li style="margin-top:0"><strong>Instagram:</strong> @Ortino_arabic</li>
+              <li><strong>Instagram:</strong> @sleeptimecare.oman</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
